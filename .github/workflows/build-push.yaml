@@ -33,9 +33,9 @@ jobs:
           push: true
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/intern-assessment:v1
-            ${{ vars.DOCKERHUB_USERNAME }}/intern-assessment:latest
+            ${{ vars.DOCKERHUB_USERNAME }}/intern-assessment:sha-${{ github.sha }}
 
       - name: Show pushed image
-        run: echo "${{ vars.DOCKERHUB_USERNAME }}/intern-assessment:latest"
+        run: echo "${{ vars.DOCKERHUB_USERNAME }}/intern-assessment:sha-${GITHUB_SHA}"
 
 
